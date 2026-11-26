@@ -75,7 +75,7 @@ Brend rangi: **oq fon + qizil aksent** `#EF3B2D` (logo ham shunga mos). Sarlavha
 
 ## Deploy (Cloudflare Pages)
 
-Sayt to‘liq statik — server kerak emas. `wrangler.toml` va `public/_headers` (xavfsizlik + keshlash) tayyor qo‘yilgan.
+Sayt to‘liq statik — server kerak emas. `public/_headers` (xavfsizlik + keshlash) tayyor qo‘yilgan. **Repo'da `wrangler.toml` bo'lmasin** — bo'lsa Cloudflare Pages `wrangler deploy` buyrug'ini ishga tushirib, deploy xatosi beradi.
 
 1. Loyihani GitHub’ga yuklang:
    ```bash
@@ -92,7 +92,9 @@ Sayt to‘liq statik — server kerak emas. `wrangler.toml` va `public/_headers`
    - Agar DNS’ni registratorda qoldirmoqchi bo‘lsangiz: faqat `www` uchun `CNAME` → `<project>.pages.dev` qo‘yish mumkin; asosiy domenni `www` ga yo‘naltirish (redirect) alohida sozlanadi. Cloudflare DNS’ga o‘tish tavsiya etiladi.
 5. `site` va canonical/OG manzillar `https://arzonmoy.uz` ga sozlangan (`astro.config.mjs`, `BaseLayout.astro`) — domen o‘zgarsa shu yerlarni yangilang.
 
-Alternativ: `npx wrangler pages deploy dist --project-name arzonmoy-uz` (Git ulamasdan to‘g‘ridan-to‘g‘ri yuklash).
+Agar Cloudflare avtomatik ravishda `npx wrangler deploy` ni ishga tushirsa: **Settings → Build & deploy → Deploy command** ni bo'shatib qo'ying (yoki `npx wrangler pages deploy dist --project-name arzonmoy-uz` qilib o'zgartiring), keyin qayta deploy qiling.
+
+Alternativ (Git ulamasiz): `npx wrangler pages deploy dist --project-name arzonmoy-uz`.
 
 ## Eslatma
 
