@@ -61,16 +61,14 @@ Barcha «yozish» havolari **Telegram: @matchanov_servis** ga yo‘naltirilgan (
 
 ## Logotip
 
-Logotip do'kon lavhasidan qayta chizilgan vektor (SVG) ko'rinishda:
+Endi **haqiqiy logo** ishlatiladi (`~/Downloads/ARZONMOY.UZ Modern Logo.png` asosida). Original rasmning shaffof bo'sh joylari olib tashlangan va optimallashtirilgan:
 
-- `src/components/Logo.astro` — saytda ishlatiladigan komponent
-  - `<Logo variant="ink" />` — oq fon uchun (header/footer, qora ARZON)
-  - `<Logo variant="plain" />` — shaffof fon (qorong'i fon uchun, oq ARZON)
-  - `<Logo variant="badge" />` — qora yumaloq lavha bilan
-- `public/brand/` — tayyor fayllar (print, ijtimoiy tarmoq, vizitka uchun)
-  - `arzonmoy-logo-dark.svg` — qorong'i fon uchun (oq ARZON)
-  - `arzonmoy-logo-light.svg` — yorug' fon uchun (qora ARZON)
-  - `arzonmoy-logo-badge.svg` — qora lavha bilan
+- `src/components/Logo.astro` — header/footer uchun `<img>` komponenti
+- `public/brand/arzonmoy-logo-full.webp` ( va `.png`) — to'liq «ARZONMOY.UZ» logosi, 1460×165, shaffof fon
+- `public/brand/arzonmoy-icon.png` — chapdagi qizil «A» emblemasi
+- `public/favicon.ico`, `favicon.png`, `favicon-32x32.png`, `favicon-16x16.png`, `apple-touch-icon.png` — haqiqiy emblemadan yasalgan faviconlar
+
+Eski qo'lda chizilgan SVG variantlari (`arzonmoy-logo-*.svg`) zaxira sifatida qoldirildi, lekin saytda ishlatilmaydi.
 
 Brend rangi: **oq fon + qizil aksent** `#EF3B2D` (logo ham shunga mos). Sarlavhalar va matnlar logoning yumaloq geometrik shakliga mos **Nunito** shriftida (UZ/RU harflarini qo'llab-quvvatlaydi). Asosiy ranglar `src/styles/global.css` → `@theme` da.
 
