@@ -193,8 +193,8 @@
   background: rgb(255 255 255 / 0.96);
   border-bottom: 1px solid rgb(17 17 20 / 0.08);
   box-shadow: 0 18px 40px -34px rgb(17 17 20 / 0.5);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  /* backdrop-filter bu yerda ishlatilmaydi: u fixed mobil menyuni header'ga
+     nisbatan joylashtirib qo'yadi va scroll'dan keyin menu ko'rinmay qoladi. */
 }
 
 /* details / accordion */
