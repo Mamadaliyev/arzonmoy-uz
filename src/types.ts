@@ -5,7 +5,6 @@ export type IconName =
   | "chat"
   | "phone"
   | "telegram"
-  | "whatsapp"
   | "instagram"
   | "wrench"
   | "pin"

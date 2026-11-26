@@ -9,10 +9,10 @@ export const phone = "+998 98 128 2288";
 export const phoneHref = "tel:+998981282288";
 export const phone2 = "+998 97 819 55 55";
 export const phone2Href = "tel:+998978195555";
-export const whatsapp = "WhatsApp";
-export const whatsappHref = "https://wa.me/998981282288";
-export const instagram = "@arzonmoy";
-export const instagramHref = "https://www.instagram.com/arzonmoy/";
+export const telegram = "@matchanov_servis";
+export const telegramHref = "https://t.me/matchanov_servis";
+export const instagram = "@arzonmoy_uz";
+export const instagramHref = "https://www.instagram.com/arzonmoy_uz/";
 export const addressLine = "Toshkent, Sergeli tumani, No‘g‘oyqo‘rg‘on MFY";
 
 export const branches = [
@@ -79,7 +79,7 @@ export const ui = {
       subtitle:
         "Original moylar va moy almashtirish — Toshkentda 2 ta filial: Sergeli va Yashnobod. Moydan tashqari motor va salon filtrlari ham bor.",
       primary: "Buyurtma berish",
-      secondary: "WhatsAppda yozish",
+      secondary: "Telegramda yozish",
       note: "Qaysi moy mos kelishini bilmasangiz — bepul maslahat beramiz",
       stats: [
         { value: "5.0★", label: "Yandex reytingi" },
@@ -160,7 +160,7 @@ export const ui = {
       subtitle: "Ro‘yxatdan o‘tish shart emas. Bir qo‘ng‘iroq yoki xabar — tamom.",
       items: [
         { title: "Tanlang", text: "Bizga yozing yoki qo‘ng‘iroq qiling — mashinangizga mos moyni tanlab beramiz." },
-        { title: "Buyurtma bering", text: "Telefon yoki WhatsApp orqali. Oldindan to‘lov shart emas." },
+        { title: "Buyurtma bering", text: "Telefon yoki Telegram orqali. Oldindan to‘lov shart emas." },
         {
           title: "Keling yoki yetkazamiz",
           text: "Filialga keling — 15 daqiqada almashtiramiz. Toshkent bo‘ylab yetkazib ham beramiz.",
@@ -211,7 +211,7 @@ export const ui = {
     faq: {
       eyebrow: "Savol-javob",
       title: "Ko‘p so‘raladigan savollar",
-      subtitle: "Javobini topa olmadingizmi? WhatsAppda yozing — 5 daqiqada javob beramiz.",
+      subtitle: "Javobini topa olmadingizmi? Telegramda yozing — 5 daqiqada javob beramiz.",
       items: [
         {
           q: "Do‘konlar qayerda joylashgan?",
@@ -227,7 +227,7 @@ export const ui = {
         },
         {
           q: "Qaysi moyni tanlashni bilmayman, nima qilay?",
-          a: "WhatsApp yoki telefon orqali yozing: mashina markasi, modeli, yili va dvigatel hajmini ayting. Ishlab chiqaruvchi tavsiyasiga mos moyni tanlab beramiz.",
+          a: "Telegram yoki telefon orqali yozing: mashina markasi, modeli, yili va dvigatel hajmini ayting. Ishlab chiqaruvchi tavsiyasiga mos moyni tanlab beramiz.",
         },
         {
           q: "To‘lov qanday amalga oshiriladi?",
@@ -235,7 +235,7 @@ export const ui = {
         },
         {
           q: "Ulgurji xarid qilsam bo‘ladimi?",
-          a: "Ha, servis va do‘konlar uchun alohida ulgurji narxlarimiz bor. Hajm va brend bo‘yicha WhatsApp orqali kelishamiz.",
+          a: "Ha, servis va do‘konlar uchun alohida ulgurji narxlarimiz bor. Hajm va brend bo‘yicha Telegram orqali kelishamiz.",
         },
       ],
     },
@@ -245,7 +245,7 @@ export const ui = {
       subtitle: "Har kuni 08:00–20:00 ishlaymiz. Odatda 5 daqiqada javob beramiz.",
       labels: {
         phone: "Telefon",
-        whatsapp: "WhatsApp",
+        telegram: "Telegram",
         instagram: "Instagram",
         address: "Manzil",
         hours: "Ish vaqti",
@@ -307,7 +307,7 @@ export const ui = {
       subtitle:
         "Оригинальные масла и замена масла — 2 филиала в Ташкенте: Сергели и Яшнабад. Кроме масел — моторные и салонные фильтры.",
       primary: "Заказать",
-      secondary: "Написать в WhatsApp",
+      secondary: "Написать в Telegram",
       note: "Не знаете, какое масло подойдёт? Бесплатно подскажем",
       stats: [
         { value: "5.0★", label: "рейтинг на Яндексе" },
@@ -388,7 +388,7 @@ export const ui = {
       subtitle: "Регистрация не нужна. Один звонок или сообщение — и готово.",
       items: [
         { title: "Выберите", text: "Напишите нам или позвоните — подберём масло для вашего автомобиля." },
-        { title: "Оформите заказ", text: "По телефону или в WhatsApp. Предоплата не нужна." },
+        { title: "Оформите заказ", text: "По телефону или в Telegram. Предоплата не нужна." },
         {
           title: "Приезжайте или доставим",
           text: "Приезжайте в филиал — заменим за 15 минут. По Ташкенту также доставляем.",
@@ -439,7 +439,7 @@ export const ui = {
     faq: {
       eyebrow: "Вопросы и ответы",
       title: "Частые вопросы",
-      subtitle: "Не нашли ответ? Напишите в WhatsApp — ответим за 5 минут.",
+      subtitle: "Не нашли ответ? Напишите в Telegram — ответим за 5 минут.",
       items: [
         {
           q: "Где находятся магазины?",
@@ -455,7 +455,7 @@ export const ui = {
         },
         {
           q: "Не знаю, какое масло выбрать, что делать?",
-          a: "Напишите в WhatsApp или позвоните: укажите марку, модель, год и объём двигателя. Подберём масло по рекомендации производителя.",
+          a: "Напишите в Telegram или позвоните: укажите марку, модель, год и объём двигателя. Подберём масло по рекомендации производителя.",
         },
         {
           q: "Как происходит оплата?",
@@ -463,7 +463,7 @@ export const ui = {
         },
         {
           q: "Можно купить оптом?",
-          a: "Да, для сервисов и магазинов есть отдельные оптовые цены. Объём и бренд обсудим в WhatsApp.",
+          a: "Да, для сервисов и магазинов есть отдельные оптовые цены. Объём и бренд обсудим в Telegram.",
         },
       ],
     },
@@ -473,7 +473,7 @@ export const ui = {
       subtitle: "Работаем ежедневно 08:00–20:00. Обычно отвечаем за 5 минут.",
       labels: {
         phone: "Телефон",
-        whatsapp: "WhatsApp",
+        telegram: "Telegram",
         instagram: "Instagram",
         address: "Адрес",
         hours: "Часы работы",

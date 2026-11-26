@@ -1,6 +1,6 @@
 ---
 import Icon from "./Icon.astro";
-import { whatsappHref, ui, type Lang } from "../i18n/ui";
+import { telegramHref, ui, type Lang } from "../i18n/ui";
 
 interface Props {
   lang: Lang;
@@ -16,9 +16,9 @@ const t = ui[lang];
       <span class="eyebrow">{t.faq.eyebrow}</span>
       <h2 class="display mt-4 text-5xl text-ink-950 sm:text-6xl">{t.faq.title}</h2>
       <p class="mt-4 max-w-sm text-base leading-relaxed text-ink-950/60">{t.faq.subtitle}</p>
-      <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn-primary mt-7">
-        <Icon name="whatsapp" class="h-4 w-4" />
-        WhatsApp
+      <a href={telegramHref} target="_blank" rel="noopener" class="btn btn-primary mt-7">
+        <Icon name="telegram" class="h-4 w-4" />
+        Telegram
       </a>
     </div>
 

@@ -36,7 +36,7 @@ src/
 
 | Nima | Fayl |
 | --- | --- |
-| Telefonlar, WhatsApp, Instagram, manzillar, ish vaqti | `src/i18n/ui.ts` (yuqoridagi konstantalar + `branches`) |
+| Telefonlar, Telegram, Instagram, manzillar, ish vaqti | `src/i18n/ui.ts` (yuqoridagi konstantalar + `branches`) |
 | Matnlar (uz/ru), sharhlar, savol-javoblar | `src/i18n/ui.ts` |
 | Do‘kon rasmlari | `src/assets/store/` (yangilari qo‘shilsa import qiling) |
 | Logotip | `src/components/Logo.astro` va `public/brand/` |
@@ -52,11 +52,12 @@ src/
 
 - [Sergeli — Yandex Xarita](https://yandex.uz/maps/org/arzonmoy_uz/137580611857/)
 - [Yashnobod — Yandex Xarita](https://yandex.uz/maps/org/arzonmoy_uz/204598070218/)
-- Instagram: [@arzonmoy](https://www.instagram.com/arzonmoy/)
+- Telegram: [@matchanov_servis](https://t.me/matchanov_servis)
+- Instagram: [@arzonmoy_uz](https://www.instagram.com/arzonmoy_uz/)
 - Sharhlar Yandex Xaritadagi haqiqiy otzivlardan olingan (uz/ru tarjima qilingan).
 - Do‘kon rasmlari (`src/assets/store/*.jpg`) ham Yandex Xaritadagi **ArzonMoy.uz** fotosuratlaridan olingan. Hero va «Bizning do‘kon» bo‘limida ishlatiladi. `public/images/og.jpg` — ijtimoiy tarmoq uchun oldindan ko‘rish rasmi.
 
-**Telegram:** do‘konning tasdiqlangan Telegram havolasi topilmadi, shuning uchun barcha «yozish» havolari real telefon raqamiga ulangan **WhatsApp** (`wa.me/998981282288`) ga yo‘naltirilgan. Telegram kanal/username ma'lum bo‘lsa, `src/i18n/ui.ts` dagi `whatsappHref` ni almashtiring (yoki qo‘shimcha havola qo‘shing).
+Barcha «yozish» havolari **Telegram: @matchanov_servis** ga yo‘naltirilgan (`src/i18n/ui.ts` dagi `telegramHref`). WhatsApp o‘rniga to‘liq almashtirildi; Instagram ham **@arzonmoy_uz** ga yangilandi.
 
 ## Logotip
 
@@ -98,4 +99,4 @@ Alternativ (Git ulamasiz): `npx wrangler pages deploy dist --project-name arzonm
 
 ## Eslatma
 
-**Eslatma:** mahsulot katalogi va narxlar saytdan **to'liq olib tashlangan** — buyurtma va narx so'rovlari telefon / WhatsApp orqali amalga oshiriladi. Telefonlar, manzillar, ish vaqti, sharhlar va rasmlar haqiqiy manbalardan olingan. Forma hozircha faqat vizual (backend yo'q).
+**Eslatma:** mahsulot katalogi va narxlar saytdan **to'liq olib tashlangan** — buyurtma va narx so'rovlari telefon / Telegram orqali amalga oshiriladi. Telefonlar, manzillar, ish vaqti, sharhlar va rasmlar haqiqiy manbalardan olingan. Forma hozircha faqat vizual (backend yo'q).

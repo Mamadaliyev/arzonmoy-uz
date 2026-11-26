@@ -5,8 +5,8 @@ import {
   branches,
   instagram,
   instagramHref,
-  whatsapp,
-  whatsappHref,
+  telegram,
+  telegramHref,
   ui,
   type Lang,
 } from "../i18n/ui";
@@ -33,13 +33,13 @@ const homeHref = lang === "uz" ? "/" : "/ru/";
         </p>
         <div class="mt-5 flex items-center gap-2">
           <a
-            href={whatsappHref}
+            href={telegramHref}
             target="_blank"
             rel="noopener"
             class="grid h-9 w-9 place-items-center rounded-xl border border-ink-950/10 bg-ink-950/[0.04] text-ink-950/70 transition hover:border-brand-500/50 hover:bg-brand-500 hover:text-white"
-            aria-label="WhatsApp"
+            aria-label="Telegram"
           >
-            <Icon name="whatsapp" class="h-4 w-4" />
+            <Icon name="telegram" class="h-4 w-4" />
           </a>
           <a
             href={instagramHref}
@@ -112,13 +112,13 @@ const homeHref = lang === "uz" ? "/" : "/ru/";
           }
           <li>
             <a
-              href={whatsappHref}
+              href={telegramHref}
               target="_blank"
               rel="noopener"
               class="flex items-center gap-2.5 text-sm text-ink-950/70 transition hover:text-brand-400"
             >
-              <Icon name="whatsapp" class="h-4 w-4 text-brand-500" />
-              {whatsapp}
+              <Icon name="telegram" class="h-4 w-4 text-brand-500" />
+              {telegram}
             </a>
           </li>
           <li>

@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
 import entrance from "../assets/store/entrance.jpg";
-import { whatsappHref, ui, type Lang } from "../i18n/ui";
+import { telegramHref, ui, type Lang } from "../i18n/ui";
 
 interface Props {
   lang: Lang;
@@ -56,8 +56,8 @@ const titleSize =
           {h.primary}
           <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </a>
-        <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn-ghost">
-          <Icon name="whatsapp" class="h-4 w-4 text-brand-400" />
+        <a href={telegramHref} target="_blank" rel="noopener" class="btn btn-ghost">
+          <Icon name="telegram" class="h-4 w-4 text-brand-400" />
           {h.secondary}
         </a>
       </div>
