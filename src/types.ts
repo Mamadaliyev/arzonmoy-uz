@@ -1,0 +1,15 @@
+export type IconName =
+  | "shield"
+  | "tag"
+  | "truck"
+  | "chat"
+  | "phone"
+  | "telegram"
+  | "whatsapp"
+  | "instagram"
+  | "wrench"
+  | "pin"
+  | "clock"
+  | "arrow"
+  | "check"
+  | "star";

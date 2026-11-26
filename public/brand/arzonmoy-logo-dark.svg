@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 475 56" fill="none" role="img" aria-label="ArzonMoy">
+  <title>ArzonMoy</title>
+  <g stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g stroke="#F4F2EC">
+      <path d="M7 49 21 7h10l14 42" />
+      <path d="M15 34h22" />
+      <g transform="translate(61 0)">
+        <path d="M7 49V7" />
+        <path d="M7 7h20a12 12 0 0 1 0 24H7" />
+        <path d="M27 31l14 18" />
+      </g>
+      <path d="M125 7h34L125 49h34" />
+      <rect x="182" y="7" width="36" height="42" rx="16" />
+      <path d="M241 49V7l36 42V7" />
+    </g>
+    <g stroke="#EF3B2D">
+      <path d="M300 49V7l25 30L350 7v42" />
+      <rect x="373" y="7" width="36" height="42" rx="16" />
+      <path d="M432 7l18 23L468 7" />
+      <path d="M450 30v19" />
+    </g>
+  </g>
+</svg>

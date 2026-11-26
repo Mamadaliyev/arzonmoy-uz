@@ -1,0 +1,93 @@
+---
+interface Props {
+  variant?: "plain" | "badge" | "ink";
+  class?: string;
+}
+
+const { variant = "plain", class: className = "" } = Astro.props;
+const badge = variant === "badge";
+const wordColor = variant === "ink" ? "#111114" : "#F4F2EC";
+
+// Wordmark: 475 × 56 (ARZON = white, MOY = red)
+const letters = {
+  A: { x: 0, w: 52 },
+  R: { x: 61, w: 48 },
+  Z: { x: 118, w: 48 },
+  O1: { x: 175, w: 50 },
+  N: { x: 234, w: 50 },
+  M: { x: 293, w: 64 },
+  O2: { x: 366, w: 50 },
+  Y: { x: 425, w: 50 },
+};
+---
+
+<svg
+  class={className}
+  viewBox={badge ? "-26 -26 527 108" : "0 0 475 56"}
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="ArzonMoy"
+>
+  <title>ArzonMoy</title>
+
+  {
+    badge && (
+      <rect
+        x="-26"
+        y="-26"
+        width="527"
+        height="108"
+        rx="18"
+        fill="#0A0A0C"
+        stroke="#ffffff"
+        stroke-opacity="0.1"
+        stroke-width="1.5"
+      />
+    )
+  }
+
+  <g stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- ARZON -->
+    <g stroke={wordColor}>
+      <!-- A -->
+      <path d="M7 49 21 7h10l14 42" transform={`translate(${letters.A.x} 0)`} />
+      <path d="M15 34h22" transform={`translate(${letters.A.x} 0)`} />
+      <!-- R -->
+      <path d="M7 49V7" transform={`translate(${letters.R.x} 0)`} />
+      <path d="M7 7h20a12 12 0 0 1 0 24H7" transform={`translate(${letters.R.x} 0)`} />
+      <path d="M27 31l14 18" transform={`translate(${letters.R.x} 0)`} />
+      <!-- Z -->
+      <path d="M7 7h34L7 49h34" transform={`translate(${letters.Z.x} 0)`} />
+      <!-- O -->
+      <rect
+        x="7"
+        y="7"
+        width="36"
+        height="42"
+        rx="16"
+        transform={`translate(${letters.O1.x} 0)`}
+      />
+      <!-- N -->
+      <path d="M7 49V7l36 42V7" transform={`translate(${letters.N.x} 0)`} />
+    </g>
+
+    <!-- MOY -->
+    <g stroke="#EF3B2D">
+      <!-- M -->
+      <path d="M7 49V7l25 30L57 7v42" transform={`translate(${letters.M.x} 0)`} />
+      <!-- O -->
+      <rect
+        x="7"
+        y="7"
+        width="36"
+        height="42"
+        rx="16"
+        transform={`translate(${letters.O2.x} 0)`}
+      />
+      <!-- Y -->
+      <path d="M7 7l18 23L43 7" transform={`translate(${letters.Y.x} 0)`} />
+      <path d="M25 30v19" transform={`translate(${letters.Y.x} 0)`} />
+    </g>
+  </g>
+</svg>

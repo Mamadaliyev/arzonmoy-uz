@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Hero from "../../components/Hero.astro";
+import BrandMarquee from "../../components/BrandMarquee.astro";
+import Features from "../../components/Features.astro";
+import Store from "../../components/Store.astro";
+import Steps from "../../components/Steps.astro";
+import Testimonials from "../../components/Testimonials.astro";
+import Faq from "../../components/Faq.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/Footer.astro";
+import { buildJsonLd } from "../../data/jsonld";
+
+const jsonLd = buildJsonLd("ru");
+---
+
+<BaseLayout lang="ru">
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <Header lang="ru" />
+
+  <main>
+    <Hero lang="ru" />
+    <BrandMarquee lang="ru" />
+    <Features lang="ru" />
+    <Store lang="ru" />
+    <Steps lang="ru" />
+    <Testimonials lang="ru" />
+    <Faq lang="ru" />
+    <Contact lang="ru" />
+  </main>
+
+  <Footer lang="ru" />
+</BaseLayout>

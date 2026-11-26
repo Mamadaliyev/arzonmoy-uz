@@ -1,0 +1,147 @@
+---
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import { languages, phone, phoneHref, ui, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const homeHref = lang === "uz" ? "/" : "/ru/";
+---
+
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+  <div class="container-x flex h-16 items-center justify-between gap-3 sm:h-[72px]">
+    <a href={homeHref} class="flex shrink-0 items-center" aria-label="ArzonMoy">
+      <Logo variant="ink" class="h-6 w-auto sm:h-7" />
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label={t.header.menu}>
+      {
+        t.nav.map((item) => (
+          <a
+            href={item.href}
+            class="rounded-full px-3.5 py-2 text-sm font-semibold text-ink-950/65 transition hover:bg-ink-950/[0.04] hover:text-ink-950"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div
+        class="hidden items-center gap-1 rounded-full border border-ink-950/10 bg-ink-950/[0.04] p-1 sm:flex"
+        aria-label={t.header.langLabel}
+      >
+        {
+          (Object.keys(languages) as Lang[]).map((code) => (
+            <a
+              href={languages[code].href}
+              class:list={[
+                "rounded-full px-2.5 py-1 text-[11px] font-extrabold transition",
+                code === lang ? "bg-brand-500 text-white" : "text-ink-950/60 hover:text-brand-500",
+              ]}
+              aria-current={code === lang ? "page" : undefined}
+            >
+              {languages[code].short}
+            </a>
+          ))
+        }
+      </div>
+
+      <a
+        href={phoneHref}
+        class="hidden items-center gap-2 text-sm font-bold text-ink-950 transition hover:text-brand-400 xl:flex"
+      >
+        <Icon name="phone" class="h-4 w-4 text-brand-400" />
+        {phone}
+      </a>
+
+      <a href="#contact" class="btn btn-primary hidden px-5 py-2.5 text-xs sm:inline-flex">
+        {t.header.cta}
+      </a>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="grid h-10 w-10 place-items-center rounded-xl border border-ink-950/10 bg-ink-950/[0.04] text-ink-950 transition hover:bg-ink-950/[0.06] lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={t.header.menu}
+      >
+        <svg
+          class="menu-icon h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg
+          class="close-icon hidden h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="fixed inset-x-0 top-16 bottom-0 z-40 hidden overflow-y-auto border-t border-ink-950/10 bg-white sm:top-[72px] lg:hidden"
+  >
+    <div class="container-x py-6">
+      <nav class="flex flex-col" aria-label={t.header.menu}>
+        {
+          t.nav.map((item) => (
+            <a
+              href={item.href}
+              data-mobile-link
+              class="border-b border-ink-950/5 py-3 text-base font-semibold text-ink-950/80 transition hover:text-ink-950"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-1 rounded-full border border-ink-950/10 bg-ink-950/[0.04] p-1">
+          {
+            (Object.keys(languages) as Lang[]).map((code) => (
+              <a
+                href={languages[code].href}
+                class:list={[
+                  "rounded-full px-3 py-1 text-[11px] font-extrabold transition",
+                  code === lang ? "bg-brand-500 text-white" : "text-ink-950/60",
+                ]}
+              >
+                {languages[code].short}
+              </a>
+            ))
+          }
+        </div>
+        <a href={phoneHref} class="flex items-center gap-2 text-sm font-bold text-ink-950">
+          <Icon name="phone" class="h-4 w-4 text-brand-400" />
+          {phone}
+        </a>
+      </div>
+
+      <a href="#contact" data-mobile-link class="btn btn-primary mt-4 w-full">
+        {t.header.cta}
+      </a>
+    </div>
+  </div>
+</header>

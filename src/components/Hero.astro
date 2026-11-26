@@ -1,0 +1,152 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import entrance from "../assets/store/entrance.jpg";
+import { whatsappHref, ui, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const h = t.hero;
+const titleSize =
+  lang === "ru"
+    ? "text-[3.2rem] sm:text-7xl lg:text-[5.4rem] xl:text-[6.4rem]"
+    : "text-[4.2rem] sm:text-8xl lg:text-[6.5rem] xl:text-[7.5rem]";
+---
+
+<section class="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-40 lg:pb-24">
+  <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div
+    class="pointer-events-none absolute -top-48 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-brand-600/25 blur-[130px]"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute -right-24 top-1/3 h-[380px] w-[380px] rounded-full bg-brand-500/10 blur-[110px]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-x relative grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+    <div class="reveal">
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-1.5 text-[11px] font-bold tracking-wide text-brand-300"
+      >
+        <span class="relative flex h-1.5 w-1.5">
+          <span class="absolute inline-flex h-full w-full rounded-full bg-brand-400 animate-pulse-ring"></span>
+          <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-400"></span>
+        </span>
+        {h.badge}
+      </span>
+
+      <h1 class={`display mt-6 leading-[0.9] ${titleSize}`}>
+        <span class="block text-ink-950">{h.titleTop}</span>
+        <span class="block text-brand-500">{h.titleAccent}</span>
+      </h1>
+
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-ink-950/65 sm:text-lg">
+        {h.subtitle}
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href="#contact" class="btn btn-primary group">
+          {h.primary}
+          <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </a>
+        <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn-ghost">
+          <Icon name="whatsapp" class="h-4 w-4 text-brand-400" />
+          {h.secondary}
+        </a>
+      </div>
+
+      <p class="mt-5 flex items-start gap-2 text-xs text-ink-950/45">
+        <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
+        {h.note}
+      </p>
+
+      <dl class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-ink-950/10 pt-7">
+        {
+          h.stats.map((stat) => (
+            <div>
+              <dt class="sr-only">{stat.label}</dt>
+              <dd class="display text-3xl text-ink-950 sm:text-4xl">{stat.value}</dd>
+              <dd class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-ink-950/40">
+                {stat.label}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="reveal relative" style="--reveal-delay:150ms">
+      <div
+        class="relative overflow-hidden rounded-[2.5rem] border border-ink-950/10 bg-surface-soft shadow-[0_40px_120px_-40px_rgba(225,29,46,0.45)]"
+      >
+        <div class="relative h-[420px] sm:h-[540px]">
+          <Image
+            src={entrance}
+            alt={h.imageAlt}
+            widths={[480, 768, 1000]}
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            class="absolute inset-0 h-full w-full object-cover object-[center_22%]"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/15 to-transparent"
+            aria-hidden="true"
+          >
+          </div>
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950/55 via-transparent to-transparent"
+            aria-hidden="true"
+          >
+          </div>
+        </div>
+
+        <div
+          class="absolute left-4 top-4 flex items-center gap-1.5 rounded-full border border-ink-950/15 bg-white/90 px-3 py-1.5 text-[11px] font-extrabold text-ink-950 backdrop-blur sm:left-5 sm:top-5"
+        >
+          <Icon name="star" class="h-3.5 w-3.5 text-brand-400" />
+          {h.stats[0].value}
+          <span class="font-semibold text-ink-950/50">· {h.badge.split("·")[1]?.trim()}</span>
+        </div>
+        <div
+          class="absolute right-4 top-4 rounded-full border border-ink-950/15 bg-white/90 px-3 py-1.5 text-[11px] font-bold text-ink-950 backdrop-blur sm:right-5 sm:top-5"
+        >
+          {h.floating[1]}
+        </div>
+
+        <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 sm:inset-x-5 sm:bottom-5">
+          <div>
+            <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-white">
+              <span class="h-1.5 w-1.5 rounded-full bg-brand-400"></span>
+              {h.storeLabel}
+            </p>
+            <p class="mt-1 max-w-[15rem] text-xs font-semibold leading-relaxed text-white/80">
+              {t.contact.address}
+            </p>
+          </div>
+          <a
+            href="#store"
+            class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3.5 py-2 text-[11px] font-bold text-white backdrop-blur transition hover:border-brand-500 hover:bg-brand-500"
+          >
+            {h.storeLink}
+            <Icon name="arrow" class="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="absolute -bottom-5 left-6 hidden items-center gap-2 rounded-full border border-ink-950/10 bg-white/90 px-4 py-2 text-[11px] font-bold text-ink-950 shadow-xl backdrop-blur sm:flex"
+      >
+        <Icon name="wrench" class="h-3.5 w-3.5 text-brand-400" />
+        {h.floating[2]}
+      </div>
+    </div>
+  </div>
+</section>

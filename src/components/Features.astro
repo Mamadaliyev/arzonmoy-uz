@@ -1,0 +1,43 @@
+---
+import Icon from "./Icon.astro";
+import type { IconName } from "../types";
+import { ui, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section id="features" class="section scroll-mt-20">
+  <div class="container-x">
+    <div class="reveal max-w-2xl">
+      <span class="eyebrow">{t.features.eyebrow}</span>
+      <h2 class="display mt-4 text-5xl text-ink-950 sm:text-6xl">{t.features.title}</h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-950/60">{t.features.subtitle}</p>
+    </div>
+
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        t.features.items.map((item, index) => (
+          <article
+            class="card reveal group relative overflow-hidden p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-500/40"
+            style={`--reveal-delay:${index * 80}ms`}
+          >
+            <div
+              class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-brand-600/0 blur-2xl transition duration-500 group-hover:bg-brand-600/30"
+              aria-hidden="true"
+            />
+            <span class="grid h-12 w-12 place-items-center rounded-2xl border border-brand-500/20 bg-brand-500/10 text-brand-400">
+              <Icon name={item.icon as IconName} class="h-6 w-6" />
+            </span>
+            <h3 class="mt-5 text-lg font-extrabold text-ink-950">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-950/55">{item.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
