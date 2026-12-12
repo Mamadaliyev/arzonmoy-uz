@@ -55,7 +55,7 @@ export const branches = [
 export const ui = {
   uz: {
     meta: {
-      title: "ArzonMoy — motor moylari va moy almashtirish | Toshkent",
+      title: "Motor moylari va moy almashtirish Toshkentda | ArzonMoy",
       description:
         "Original motor moylari va moy almashtirish: Mobil, Castrol, Shell, MANNOL, AUSTER, GERMAN GOLD. Toshkentda 2 ta filial — Sergeli va Yashnobod. Arzon narx, kafolat.",
     },
@@ -265,25 +265,47 @@ export const ui = {
         privacy: "Ma’lumotlaringiz uchinchi shaxslarga berilmaydi.",
       },
     },
+    subpage: {
+      breadcrumb: "Sahifa yo‘li",
+      home: "Bosh sahifa",
+      services: "Xizmatlar",
+      branches: "Filiallar",
+      details: "Manzil va ish vaqti",
+      rating: "Yandex reytingi",
+      otherServices: "Boshqa xizmatlar",
+      branchServices: "Filialda nimalar bor",
+      otherBranch: "Ikkinchi filial",
+      branch: {
+        sergeli: {
+          title: "Moy almashtirish Sergelida — No‘g‘oyqo‘rg‘on | ArzonMoy",
+          description:
+            "Sergelida moy almashtirish va motor moylari do‘koni: No‘g‘oyqo‘rg‘on MFY. Dush–Shan 08:00–20:00, Yak 08:00–19:00. Yandex 5.0. Tel: +998 98 128 2288.",
+          h1: "Sergelida moy almashtirish va moy do‘koni",
+          intro:
+            "No‘g‘oyqo‘rg‘ondagi filialimizda motor moylari do‘koni va almashtirish servisi bir joyda. Moyni javondan tanlab, shu yerda quydirib ketasiz.",
+        },
+        yashnobod: {
+          title: "Moy almashtirish Yashnobodda — Katta Qo‘yliq | ArzonMoy",
+          description:
+            "Yashnobodda, Qo‘yliq yaqinida moy almashtirish va motor moylari: Katta Qo‘yliq MFY. Har kuni 08:00–20:00. Yandex reytingi 5.0. Tel: +998 97 819 55 55.",
+          h1: "Yashnobodda moy almashtirish — Katta Qo‘yliq",
+          intro:
+            "Katta Qo‘yliqdagi filialimiz haftaning yetti kuni 08:00 dan 20:00 gacha ochiq. Moy, motor va salon filtrlarini joyida almashtirib beramiz.",
+        },
+      },
+    },
     footer: {
       about:
         "Original motor moylari va moy almashtirish — Toshkentda 2 ta filial. Arzon narx, kafolat.",
       colSections: "Bo‘limlar",
-      colInfo: "Ma’lumot",
       colContact: "Aloqa",
-      infoLinks: [
-        { href: "#how", label: "Qanday ishlaydi" },
-        { href: "#reviews", label: "Mijozlar fikri" },
-        { href: "#faq", label: "Savol-javob" },
-        { href: "#contact", label: "Aloqa" },
-      ],
       copyright: "© 2026 ArzonMoy. Barcha huquqlar himoyalangan.",
     },
   },
 
   ru: {
     meta: {
-      title: "ArzonMoy — моторные масла и замена масла | Ташкент",
+      title: "Моторные масла и замена масла в Ташкенте | ArzonMoy",
       description:
         "Оригинальные моторные масла и замена масла: Mobil, Castrol, Shell, MANNOL, AUSTER, GERMAN GOLD. 2 филиала в Ташкенте — Сергели и Яшнабад. Недорого, с гарантией.",
     },
@@ -493,18 +515,40 @@ export const ui = {
         privacy: "Ваши данные не передаются третьим лицам.",
       },
     },
+    subpage: {
+      breadcrumb: "Навигационная цепочка",
+      home: "Главная",
+      services: "Услуги",
+      branches: "Филиалы",
+      details: "Адрес и время работы",
+      rating: "Рейтинг на Яндексе",
+      otherServices: "Другие услуги",
+      branchServices: "Что есть в филиале",
+      otherBranch: "Второй филиал",
+      branch: {
+        sergeli: {
+          title: "Замена масла в Сергели — Нугайкурган | ArzonMoy",
+          description:
+            "Замена масла и магазин моторных масел в Сергели, Нугайкурган. Пн–Сб 08:00–20:00, Вс 08:00–19:00. Рейтинг 5.0 на Яндексе. Тел.: +998 98 128 2288.",
+          h1: "Замена масла и магазин масел в Сергели",
+          intro:
+            "В филиале в Нугайкургане магазин моторных масел и сервис замены находятся в одном месте. Выбираете масло на полке — и сразу меняете.",
+        },
+        yashnobod: {
+          title: "Замена масла в Яшнабаде — Куйлюк | ArzonMoy",
+          description:
+            "Замена масла и моторные масла в Яшнабадском районе, рядом с Куйлюком: Катта Куйлик. Ежедневно 08:00–20:00. Рейтинг 5.0. Тел.: +998 97 819 55 55.",
+          h1: "Замена масла в Яшнабаде — Катта Куйлюк",
+          intro:
+            "Филиал в Катта Куйлюке открыт семь дней в неделю с 08:00 до 20:00. Масло, моторные и салонные фильтры заменим на месте.",
+        },
+      },
+    },
     footer: {
       about:
         "Оригинальные моторные масла и замена масла — 2 филиала в Ташкенте. Недорого, с гарантией.",
       colSections: "Разделы",
-      colInfo: "Информация",
       colContact: "Контакты",
-      infoLinks: [
-        { href: "#how", label: "Как это работает" },
-        { href: "#reviews", label: "Отзывы" },
-        { href: "#faq", label: "Вопросы" },
-        { href: "#contact", label: "Контакты" },
-      ],
       copyright: "© 2026 ArzonMoy. Все права защищены.",
     },
   },

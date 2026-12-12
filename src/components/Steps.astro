@@ -13,8 +13,8 @@ const t = ui[lang];
   <div class="container-x">
     <div class="reveal max-w-2xl">
       <span class="eyebrow">{t.steps.eyebrow}</span>
-      <h2 class="display mt-4 text-5xl text-ink-950 sm:text-6xl">{t.steps.title}</h2>
-      <p class="mt-4 text-base leading-relaxed text-ink-950/60">{t.steps.subtitle}</p>
+      <h2 class="display mt-4 text-[clamp(2.4rem,12.5vw,3rem)] text-ink-950 sm:text-6xl">{t.steps.title}</h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-950/65">{t.steps.subtitle}</p>
     </div>
 
     <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -26,7 +26,7 @@ const t = ui[lang];
               <span class="h-px flex-1 bg-gradient-to-r from-brand-500/50 to-transparent" />
             </div>
             <h3 class="mt-5 text-lg font-extrabold text-ink-950">{step.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-950/55">{step.text}</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-950/65">{step.text}</p>
           </li>
         ))
       }

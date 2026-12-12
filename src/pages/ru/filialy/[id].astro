@@ -1,0 +1,10 @@
+---
+import BranchPage from "../../../components/BranchPage.astro";
+import { branches } from "../../../i18n/ui";
+
+export function getStaticPaths() {
+  return branches.map((branch) => ({ params: { id: branch.id }, props: { branch } }));
+}
+---
+
+<BranchPage lang="ru" {...Astro.props} />

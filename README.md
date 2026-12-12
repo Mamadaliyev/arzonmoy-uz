@@ -98,3 +98,8 @@ Alternativ (Git ulamasiz): `npx wrangler pages deploy dist --project-name arzonm
 ## Eslatma
 
 **Eslatma:** mahsulot katalogi va narxlar saytdan **to'liq olib tashlangan** — buyurtma va narx so'rovlari telefon / Telegram orqali amalga oshiriladi. Telefonlar, manzillar, ish vaqti, sharhlar va rasmlar haqiqiy manbalardan olingan. Forma hozircha faqat vizual (backend yo'q).
+
+## SEO
+
+- Xizmat sahifalari (`/xizmatlar/…`, `/ru/uslugi/…`) matni — `src/data/services.ts`; filial sahifalari (`/filiallar/…`, `/ru/filialy/…`) matni — `src/i18n/ui.ts` → `subpage.branch`; manzillar — `src/data/routes.ts`.
+- Sitemap `src/pages/sitemap.xml.ts` da avtomatik yig‘iladi; kontent sezilarli o‘zgarsa, `LASTMOD` ni yangilang.

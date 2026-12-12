@@ -1,0 +1,46 @@
+---
+import Icon from "./Icon.astro";
+import { languages, phone, phoneHref, telegramHref, ui, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  section: { label: string; hash: string };
+  current: string;
+  h1: string;
+  intro: string;
+  call?: { value: string; href: string };
+}
+
+const { lang, section, current, h1, intro, call = { value: phone, href: phoneHref } } = Astro.props;
+const t = ui[lang];
+const home = languages[lang].href;
+---
+
+<section class="relative overflow-hidden pt-16 sm:pt-[72px]">
+  <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="container-x relative py-10 sm:py-16">
+    <nav aria-label={t.subpage.breadcrumb}>
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-ink-950/65 [&_a]:inline-block [&_a]:py-1.5">
+        <li><a href={home} class="transition hover:text-brand-400">{t.subpage.home}</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={`${home}#${section.hash}`} class="transition hover:text-brand-400">{section.label}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-ink-950">{current}</li>
+      </ol>
+    </nav>
+
+    <h1 class="display mt-7 max-w-4xl text-4xl text-ink-950 sm:text-6xl">{h1}</h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink-950/70 sm:text-lg">{intro}</p>
+
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href={call.href} class="btn btn-primary">
+        <Icon name="phone" class="h-4 w-4" />
+        {call.value}
+      </a>
+      <a href={telegramHref} target="_blank" rel="noopener" class="btn btn-ghost">
+        <Icon name="telegram" class="h-4 w-4" />
+        {t.hero.secondary}
+      </a>
+    </div>
+  </div>
+</section>

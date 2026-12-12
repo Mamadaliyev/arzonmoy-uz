@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout lang="uz" title="404 — Sahifa topilmadi | ArzonMoy" noindex>
+  <Header lang="uz" />
+
+  <main class="container-x flex min-h-[70vh] flex-col items-start justify-center pb-20 pt-32">
+    <span class="eyebrow">404</span>
+    <h1 class="display mt-5 text-5xl text-ink-950 sm:text-6xl">Sahifa topilmadi</h1>
+    <p class="mt-4 text-base text-ink-950/65">Siz qidirgan sahifa mavjud emas yoki ko‘chirilgan.</p>
+    <p class="mt-1 text-sm text-ink-950/65" lang="ru">Страница не найдена или была перемещена.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/" class="btn btn-primary">Bosh sahifa</a>
+      <a href="/ru/" class="btn btn-ghost" lang="ru">На главную</a>
+    </div>
+  </main>
+
+  <Footer lang="uz" />
+</BaseLayout>

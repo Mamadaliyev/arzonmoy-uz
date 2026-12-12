@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import BrandMarquee from "../components/BrandMarquee.astro";
 import Features from "../components/Features.astro";
+import LinkGrid from "../components/LinkGrid.astro";
 import Store from "../components/Store.astro";
 import Steps from "../components/Steps.astro";
 import Testimonials from "../components/Testimonials.astro";
@@ -11,6 +12,9 @@ import Faq from "../components/Faq.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 import { buildJsonLd } from "../data/jsonld";
+import { servicePaths } from "../data/routes";
+import { servicePages } from "../data/services";
+import { ui } from "../i18n/ui";
 
 const jsonLd = buildJsonLd("uz");
 ---
@@ -26,6 +30,11 @@ const jsonLd = buildJsonLd("uz");
     <Hero lang="uz" />
     <BrandMarquee lang="uz" />
     <Features lang="uz" />
+    <LinkGrid
+      id="services"
+      title={ui.uz.subpage.services}
+      links={servicePages.map((s) => ({ href: servicePaths(s).uz, title: s.uz.name, text: s.uz.short }))}
+    />
     <Store lang="uz" />
     <Steps lang="uz" />
     <Testimonials lang="uz" />

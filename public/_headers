@@ -7,6 +7,12 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+/brand/*
+  Cache-Control: public, max-age=604800
+
+/images/*
+  Cache-Control: public, max-age=604800
+
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
 

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Nunito", "Manrope", ui-sans-serif, sans-serif;
+  --font-sans: "Nunito Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Nunito Variable", "Manrope", ui-sans-serif, sans-serif;
 
   --color-surface: #ffffff;
   --color-surface-soft: #f6f7f9;
@@ -43,6 +43,7 @@
   h4 {
     color: var(--color-ink-950);
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   ::selection {
@@ -111,7 +112,7 @@
   }
 
   .field {
-    @apply w-full rounded-xl border border-ink-950/15 bg-white px-4 py-3.5 text-sm text-ink-950 placeholder:text-ink-950/40 transition focus:border-brand-500 focus:bg-white focus:outline-none;
+    @apply w-full rounded-xl border border-ink-950/15 bg-white px-4 py-3.5 text-base text-ink-950 sm:text-sm placeholder:text-ink-950/40 transition focus:border-brand-500 focus:bg-white focus:outline-none;
   }
 }
 

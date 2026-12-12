@@ -10,6 +10,8 @@ import {
   ui,
   type Lang,
 } from "../i18n/ui";
+import { branchPaths, servicePaths } from "../data/routes";
+import { servicePages } from "../data/services";
 
 interface Props {
   lang: Lang;
@@ -27,8 +29,8 @@ const homeHref = lang === "uz" ? "/" : "/ru/";
         <a href={homeHref} class="flex items-center" aria-label="ArzonMoy">
           <Logo variant="ink" class="h-8 w-auto" />
         </a>
-        <p class="mt-4 max-w-xs text-sm leading-relaxed text-ink-950/50">{t.footer.about}</p>
-        <p class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-ink-950/30">
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-ink-950/65">{t.footer.about}</p>
+        <p class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-ink-950/65">
           {t.brand.tagline}
         </p>
         <div class="mt-5 flex items-center gap-2">
@@ -54,14 +56,14 @@ const homeHref = lang === "uz" ? "/" : "/ru/";
       </div>
 
       <nav aria-label={t.footer.colSections}>
-        <h3 class="text-xs font-extrabold uppercase tracking-[0.18em] text-ink-950/40">
+        <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-ink-950/65">
           {t.footer.colSections}
-        </h3>
-        <ul class="mt-4 space-y-2.5">
+        </p>
+        <ul class="mt-4 space-y-1">
           {
             t.nav.map((item) => (
               <li>
-                <a href={item.href} class="text-sm text-ink-950/60 transition hover:text-brand-400">
+                <a href={homeHref + item.href} class="inline-block py-1 text-sm text-ink-950/65 transition hover:text-brand-400">
                   {item.label}
                 </a>
               </li>
@@ -70,15 +72,18 @@ const homeHref = lang === "uz" ? "/" : "/ru/";
         </ul>
       </nav>
 
-      <nav aria-label={t.footer.colInfo}>
-        <h3 class="text-xs font-extrabold uppercase tracking-[0.18em] text-ink-950/40">
-          {t.footer.colInfo}
-        </h3>
-        <ul class="mt-4 space-y-2.5">
+      <nav aria-label={t.subpage.services}>
+        <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-ink-950/65">
+          {t.subpage.services}
+        </p>
+        <ul class="mt-4 space-y-1">
           {
-            t.footer.infoLinks.map((item) => (
+            [
+              ...servicePages.map((s) => ({ href: servicePaths(s)[lang], label: s[lang].name })),
+              ...branches.map((b) => ({ href: branchPaths(b.id)[lang], label: b.name[lang] })),
+            ].map((item) => (
               <li>
-                <a href={item.href} class="text-sm text-ink-950/60 transition hover:text-brand-400">
+                <a href={item.href} class="inline-block py-1 text-sm text-ink-950/65 transition hover:text-brand-400">
                   {item.label}
                 </a>
               </li>
@@ -88,9 +93,9 @@ const homeHref = lang === "uz" ? "/" : "/ru/";
       </nav>
 
       <div>
-        <h3 class="text-xs font-extrabold uppercase tracking-[0.18em] text-ink-950/40">
+        <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-ink-950/65">
           {t.footer.colContact}
-        </h3>
+        </p>
         <ul class="mt-4 space-y-3">
           {
             branches.map((branch) => (
@@ -102,7 +107,7 @@ const homeHref = lang === "uz" ? "/" : "/ru/";
                   <Icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
                   <span>
                     {branch.phone}
-                    <span class="block text-[10px] font-semibold uppercase tracking-wider text-ink-950/35">
+                    <span class="block text-[10px] font-semibold uppercase tracking-wider text-ink-950/65">
                       {branch.name[lang]}
                     </span>
                   </span>
@@ -115,7 +120,7 @@ const homeHref = lang === "uz" ? "/" : "/ru/";
               href={telegramHref}
               target="_blank"
               rel="noopener"
-              class="flex items-center gap-2.5 text-sm text-ink-950/70 transition hover:text-brand-400"
+              class="flex items-center gap-2.5 py-1 text-sm text-ink-950/70 transition hover:text-brand-400"
             >
               <Icon name="telegram" class="h-4 w-4 text-brand-500" />
               {telegram}
@@ -126,17 +131,17 @@ const homeHref = lang === "uz" ? "/" : "/ru/";
               href={instagramHref}
               target="_blank"
               rel="noopener"
-              class="flex items-center gap-2.5 text-sm text-ink-950/70 transition hover:text-brand-400"
+              class="flex items-center gap-2.5 py-1 text-sm text-ink-950/70 transition hover:text-brand-400"
             >
               <Icon name="instagram" class="h-4 w-4 text-brand-500" />
               {instagram}
             </a>
           </li>
-          <li class="flex items-start gap-2.5 text-sm leading-relaxed text-ink-950/60">
+          <li class="flex items-start gap-2.5 text-sm leading-relaxed text-ink-950/65">
             <Icon name="pin" class="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
             {t.contact.address}
           </li>
-          <li class="flex items-start gap-2.5 text-sm text-ink-950/60">
+          <li class="flex items-start gap-2.5 text-sm text-ink-950/65">
             <Icon name="clock" class="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
             {t.contact.hours}
           </li>
@@ -145,19 +150,19 @@ const homeHref = lang === "uz" ? "/" : "/ru/";
     </div>
 
     <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-ink-950/10 pt-6 sm:flex-row">
-      <p class="text-xs text-ink-950/35">{t.footer.copyright}</p>
-      <p class="text-xs text-ink-950/35">
+      <p class="text-xs text-ink-950/65">{t.footer.copyright}</p>
+      <p class="text-xs text-ink-950/65">
         Powered by
         <a
           href="https://pitstopx.uz"
           target="_blank"
           rel="noopener"
-          class="font-extrabold text-ink-950/50 transition hover:text-brand-500"
+          class="font-extrabold text-ink-950/65 transition hover:text-brand-500"
         >
           PitStopX
         </a>
       </p>
-      <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-ink-950/30">
+      <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-ink-950/65">
         <span class="rounded border border-ink-950/10 px-2 py-1">Click</span>
         <span class="rounded border border-ink-950/10 px-2 py-1">Payme</span>
         <span class="rounded border border-ink-950/10 px-2 py-1">Uzcard</span>
